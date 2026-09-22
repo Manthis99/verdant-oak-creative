@@ -206,102 +206,122 @@
   "unit2": [
     {
       "stem": "unit2-01",
-      "source": "unit-2-1.jpg",
+      "source": "stairway 1.jpeg",
+      "label": "Front stairs",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-02",
-      "source": "unit-2-9.jpg",
+      "source": "stairway 2.jpg",
+      "label": "Front stairs",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-03",
-      "source": "unit-2-19.jpg",
-      "orientation": "portrait"
+      "source": "hallway.jpeg",
+      "label": "Hallway",
+      "orientation": "landscape"
     },
     {
       "stem": "unit2-04",
-      "source": "unit-2-2.jpg",
+      "source": "hallway 2.jpg",
+      "label": "Hallway",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-05",
-      "source": "unit-2-3.jpg",
-      "orientation": "landscape"
+      "source": "hallway 3.jpg",
+      "label": "Hallway",
+      "orientation": "portrait"
     },
     {
       "stem": "unit2-06",
-      "source": "unit-2-8.jpg",
+      "source": "hallway4.jpg",
+      "label": "Hallway",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-07",
-      "source": "unit-2-7.jpg",
+      "source": "Livingroom.jpeg",
+      "label": "Living room",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-08",
-      "source": "unit-2-12.jpg",
+      "source": "livingroom 2.jpg",
+      "label": "Living room",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-09",
-      "source": "unit-2-13.jpg",
+      "source": "bedroom 1-1.jpeg",
+      "label": "Bedroom 1",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-10",
-      "source": "unit-2-4.jpg",
+      "source": "bedroom 1-2.jpeg",
+      "label": "Bedroom 1",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-11",
-      "source": "unit-2-5.jpg",
+      "source": "kitchen 1.jpeg",
+      "label": "Kitchen",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-12",
-      "source": "unit-2-6.jpg",
-      "orientation": "landscape"
+      "source": "kitchen 2.jpeg",
+      "label": "Kitchen",
+      "orientation": "portrait"
     },
     {
       "stem": "unit2-13",
-      "source": "unit-2-17.jpg",
+      "source": "office 1-1.jpeg",
+      "label": "Office",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-14",
-      "source": "unit-2-18.jpg",
+      "source": "Office 1-2.jpeg",
+      "label": "Office",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-15",
-      "source": "unit-2-10.jpg",
-      "orientation": "landscape"
+      "source": "office 1.3 closet.jpeg",
+      "label": "Office closet",
+      "orientation": "portrait"
     },
     {
       "stem": "unit2-16",
-      "source": "unit-2-11.jpg",
+      "source": "bathroom.jpeg",
+      "label": "Bathroom",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-17",
-      "source": "unit-2-14.jpg",
-      "orientation": "portrait"
+      "source": "bathroom 2.jpg",
+      "label": "Bathroom",
+      "orientation": "landscape"
     },
     {
       "stem": "unit2-18",
-      "source": "unit-2-15.jpg",
+      "source": "bathroom3.jpg",
+      "label": "Bathroom",
       "orientation": "landscape"
     },
     {
       "stem": "unit2-19",
-      "source": "unit-2-16.jpg",
+      "source": "back stair way.jpg",
+      "label": "Back stairs",
       "orientation": "portrait"
     },
     {
       "stem": "unit2-20",
-      "source": "unit-2-20.jpg",
+      "source": "backstairway 2.jpg",
+      "label": "Back stairs",
       "orientation": "portrait"
     }
   ],

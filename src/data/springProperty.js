@@ -26,6 +26,24 @@ const makeFloorPlan = (unit, area) => ({
   alt: `${unit === 'unit1' ? 'Unit 1' : 'Unit 2'} floor plan showing approximately ${area} square feet`,
 });
 
+const makeSequencedPhotos = (group, photos) => (
+  photos.map(({ label, orientation = 'landscape' }, index) => {
+    const number = index + 1;
+    const stem = `${group}-${String(number).padStart(2, '0')}`;
+
+    return {
+      id: stem,
+      group,
+      label,
+      number,
+      orientation,
+      src: `/images/spring-property/${stem}-1600.webp`,
+      thumb: `/images/spring-property/${stem}-840.webp`,
+      alt: `${label} in Unit 2 at 419–421 N Spring Street, photograph ${number} of ${photos.length}`,
+    };
+  })
+);
+
 export const property = {
   name: 'The Spring Street House',
   address: '419–421 N Spring St',
@@ -47,7 +65,28 @@ export const property = {
 
 export const exteriorPhotos = makePhotos('exterior', 19, [15], 'The property exterior and garage');
 export const unitOnePhotos = makePhotos('unit1', 21, [3, 19], 'Unit 1');
-export const unitTwoPhotos = makePhotos('unit2', 20, [1, 2, 3, 4, 6, 7, 11, 17, 19, 20], 'Unit 2');
+export const unitTwoPhotos = makeSequencedPhotos('unit2', [
+  { label: 'Front stairs', orientation: 'portrait' },
+  { label: 'Front stairs', orientation: 'portrait' },
+  { label: 'Hallway' },
+  { label: 'Hallway', orientation: 'portrait' },
+  { label: 'Hallway', orientation: 'portrait' },
+  { label: 'Hallway', orientation: 'portrait' },
+  { label: 'Living room', orientation: 'portrait' },
+  { label: 'Living room' },
+  { label: 'Bedroom 1' },
+  { label: 'Bedroom 1' },
+  { label: 'Kitchen', orientation: 'portrait' },
+  { label: 'Kitchen', orientation: 'portrait' },
+  { label: 'Office' },
+  { label: 'Office' },
+  { label: 'Office closet', orientation: 'portrait' },
+  { label: 'Bathroom' },
+  { label: 'Bathroom' },
+  { label: 'Bathroom' },
+  { label: 'Back stairs', orientation: 'portrait' },
+  { label: 'Back stairs', orientation: 'portrait' },
+]);
 export const technicalPhotos = makePhotos('technical', 12, [7, 8], 'Basement and mechanicals');
 export const unitOneFloorPlan = makeFloorPlan('unit1', '1,078');
 export const unitTwoFloorPlan = makeFloorPlan('unit2', '752');
