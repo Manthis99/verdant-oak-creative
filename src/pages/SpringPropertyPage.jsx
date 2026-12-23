@@ -12,7 +12,6 @@ import {
   ChefHat,
   DoorOpen,
   FileText,
-  KeyRound,
   MapPin,
   Maximize2,
   Trees,
@@ -38,6 +37,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const amenityIcons = [ChefHat, BedDouble, Bath, DoorOpen, Trees, CarFront];
 const tourUrl = 'https://stoa-kitchen.vercel.app/';
+const photoLinks = [
+  ['#outside-photos', 'Outside photos'],
+  ['#unit-one-photos', 'Unit 1'],
+  ['#unit-two-photos', 'Unit 2'],
+];
 
 function usePropertyMetadata() {
   useEffect(() => {
@@ -392,8 +396,9 @@ export default function SpringPropertyPage() {
       return () => media.revert();
     }, pageRef);
 
-    // The page is lazy-loaded, so the browser can miss a direct link to the tour.
-    if (window.location.hash === '#tour') pageRef.current.querySelector('#tour').scrollIntoView({ behavior: 'instant' });
+    // The page is lazy-loaded, so the browser can miss a direct section link.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (pageRef.current.contains(target)) target.scrollIntoView({ behavior: 'instant' });
 
     return () => context.revert();
   }, []);
@@ -421,10 +426,13 @@ export default function SpringPropertyPage() {
             </h1>
             <div className="mt-8 flex flex-col gap-7 border-t border-white/25 pt-7 lg:flex-row lg:items-end lg:justify-between" data-hero-reveal>
               <p className="max-w-2xl text-base font-light leading-relaxed text-[#f4f0e7]/76 sm:text-lg">I bought this two-flat in Elgin. I’m living downstairs in Unit 1. Unit 2 is upstairs and currently occupied. This page is mostly here so I can send friends one link when they ask to see the place.</p>
-              <div className="flex flex-wrap gap-3">
-                <MagneticLink href="#property" light>See the photos <ArrowDown size={15} strokeWidth={1.6} /></MagneticLink>
-                <MagneticLink href="#unit-one" light>Jump to my unit <KeyRound size={15} strokeWidth={1.6} /></MagneticLink>
-              </div>
+              <nav aria-label="Photo galleries" className="grid shrink-0 grid-cols-[1.7fr_1fr_1fr] gap-1.5 sm:flex sm:gap-3">
+                {photoLinks.map(([href, label]) => (
+                  <MagneticLink key={href} href={href} light className="whitespace-nowrap !px-1 !tracking-[0.12em] sm:!px-4 sm:!tracking-[0.2em] xl:!px-6">
+                    {label} <ArrowDown className="hidden sm:block" size={15} strokeWidth={1.6} aria-hidden="true" />
+                  </MagneticLink>
+                ))}
+              </nav>
             </div>
           </div>
         </div>
@@ -461,7 +469,7 @@ export default function SpringPropertyPage() {
         <section id="property" className="scroll-mt-24 rounded-t-[3rem] bg-[#1b281d] px-5 py-24 text-[#f4f0e7] sm:px-8 sm:py-32 lg:px-12 lg:py-40">
           <div className="mx-auto max-w-[96rem]">
             <ChapterHeading number="01" eyebrow="First, the outside" title="The house, yard, and garage." copy="It’s a two-flat on the corner of North Spring and Seneca. Here’s the front, the fenced yard, the driveway, and the detached garage." light />
-            <div className="mt-16 sm:mt-24">
+            <div id="outside-photos" className="mt-16 sm:mt-24">
               <GalleryGrid photos={exteriorPhotos} onOpen={openPhoto} tone="dark" />
             </div>
           </div>
@@ -482,7 +490,7 @@ export default function SpringPropertyPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-10 sm:mt-14">
+            <div id="unit-one-photos" className="mt-10 sm:mt-14">
               <GalleryGrid photos={unitOnePhotos} onOpen={openPhoto} />
             </div>
             <FloorPlanPanel
@@ -519,7 +527,7 @@ export default function SpringPropertyPage() {
               </aside>
             </div>
 
-            <div className="mt-20 sm:mt-28">
+            <div id="unit-two-photos" className="mt-20 sm:mt-28">
               <div className="mb-9 flex items-end justify-between gap-6" data-reveal>
                 <div>
                   <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[#9a4e35]">Inside Unit 2</p>
