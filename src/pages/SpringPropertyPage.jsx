@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Bath,
   BedDouble,
+  Box,
   Building2,
   CarFront,
   ChefHat,
@@ -36,6 +37,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const amenityIcons = [ChefHat, BedDouble, Bath, DoorOpen, Trees, CarFront];
+const tourUrl = 'https://stoa-kitchen.vercel.app/';
 
 function usePropertyMetadata() {
   useEffect(() => {
@@ -111,11 +113,14 @@ function PropertyNav() {
       aria-label="Property page navigation"
       className={`fixed left-1/2 top-[max(0.8rem,env(safe-area-inset-top))] z-[80] flex w-[calc(100%-1.5rem)] max-w-[58rem] -translate-x-1/2 items-center justify-between rounded-full border px-3 py-2 transition-all duration-700 sm:w-[calc(100%-3rem)] sm:px-4 ${scrolled ? 'border-[#1b281d]/10 bg-[#f4f0e7]/85 text-[#1b281d] shadow-[0_18px_45px_rgba(21,28,22,0.12)] backdrop-blur-xl' : 'border-white/25 bg-black/10 text-white backdrop-blur-md'}`}
     >
-      <a href="#top" className="flex min-h-10 items-center gap-3 rounded-full px-2 transition-transform hover:-translate-y-px sm:px-3">
+      <a href="#top" className="flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full transition-transform hover:-translate-y-px sm:gap-2 lg:gap-3 lg:px-3">
         <span className={`h-2 w-2 rounded-full ${scrolled ? 'bg-[#b35436]' : 'bg-[#e4b169]'}`} />
         <span className="font-serif text-sm tracking-[-0.02em] sm:text-base">Spring Street</span>
       </a>
-      <div className="hidden items-center gap-5 md:flex">
+      <a href="#tour" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] transition-transform hover:-translate-y-px lg:px-3">
+        <Box size={16} strokeWidth={1.6} aria-hidden="true" /> 3D tour
+      </a>
+      <div className="hidden items-center gap-2 md:flex lg:gap-5">
         <a href="#property" className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-px">The property</a>
         <a href="#unit-one" className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-px">Unit 1</a>
         <a href="#unit-two" className="text-[0.58rem] font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-px">Unit 2</a>
@@ -124,11 +129,51 @@ function PropertyNav() {
       </div>
       <a
         href={`mailto:${property.email}?subject=Your%20Spring%20Street%20house`}
-        className={`relative flex min-h-10 items-center gap-2 overflow-hidden rounded-full px-4 text-[0.58rem] font-semibold uppercase tracking-[0.18em] transition-transform duration-500 hover:scale-[1.03] ${scrolled ? 'bg-[#1b281d] text-[#f4f0e7]' : 'bg-[#f4f0e7] text-[#1b281d]'}`}
+        className={`relative flex min-h-10 shrink-0 items-center gap-2 overflow-hidden rounded-full px-2 text-[0.58rem] font-semibold uppercase tracking-[0.18em] transition-transform duration-500 hover:scale-[1.03] lg:px-4 ${scrolled ? 'bg-[#1b281d] text-[#f4f0e7]' : 'bg-[#f4f0e7] text-[#1b281d]'}`}
       >
-        Email me <ArrowUpRight size={13} strokeWidth={1.7} />
+        Email me <ArrowUpRight className="hidden sm:block" size={13} strokeWidth={1.7} />
       </a>
     </nav>
+  );
+}
+
+function HouseTour() {
+  return (
+    <section id="tour" aria-labelledby="tour-title" className="mx-auto mt-16 grid max-w-[96rem] scroll-mt-4 items-center gap-7 rounded-[2.5rem] bg-[#dce5c8] px-6 py-9 sm:mt-24 sm:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:p-16">
+      <a
+        href={tourUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="block rounded-2xl outline-offset-4 motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.03] lg:order-last"
+      >
+        <img
+          src="/images/spring-property/house-model.webp"
+          width="1440"
+          height="924"
+          loading="lazy"
+          decoding="async"
+          alt="Explore the 3D model of the Spring Street house, yard and garage in a new tab"
+          className="mx-auto w-full max-w-xl drop-shadow-[0_18px_14px_rgba(27,40,29,0.14)] lg:max-w-none"
+        />
+      </a>
+      <div>
+        <p className="flex items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-[#1b281d]">
+          <Box size={18} strokeWidth={1.5} aria-hidden="true" /> Interactive 3D tour
+        </p>
+        <h2 id="tour-title" className="mt-5 font-serif text-5xl leading-[0.98] tracking-[-0.05em] sm:text-6xl xl:text-7xl">Take a look around.</h2>
+        <p className="mt-5 max-w-md text-base font-light leading-relaxed text-[#1b281d]/80 sm:text-lg">
+          Walk through both units in my 3D model or try out the four layouts I’m considering for the upstairs kitchen.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <MagneticLink href={tourUrl} external>
+            Explore the house <ArrowUpRight size={15} strokeWidth={1.6} /><span className="sr-only"> (opens in a new tab)</span>
+          </MagneticLink>
+          <a href={tourUrl + '#kitchen'} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-[#1b281d]/40 underline-offset-4 hover:decoration-current">
+            Compare kitchens <ArrowUpRight size={15} strokeWidth={1.6} /><span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -347,6 +392,9 @@ export default function SpringPropertyPage() {
       return () => media.revert();
     }, pageRef);
 
+    // The page is lazy-loaded, so the browser can miss a direct link to the tour.
+    if (window.location.hash === '#tour') pageRef.current.querySelector('#tour').scrollIntoView({ behavior: 'instant' });
+
     return () => context.revert();
   }, []);
 
@@ -407,6 +455,7 @@ export default function SpringPropertyPage() {
               </div>
             </div>
           </div>
+          <HouseTour />
         </section>
 
         <section id="property" className="scroll-mt-24 rounded-t-[3rem] bg-[#1b281d] px-5 py-24 text-[#f4f0e7] sm:px-8 sm:py-32 lg:px-12 lg:py-40">
